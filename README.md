@@ -2,9 +2,7 @@
 
 **Дисциплина:** ИПР
 
-**Участник 1:** Макаров Георгий, М8О-103БВ-26
-
-**Участник 2:** [ФИО и группа]
+**Выполнил:** Макаров Георгий, М8О-103БВ-26
 
 ## Цель работы
 
@@ -12,12 +10,12 @@
 
 ## Репозитории
 
-| Репозиторий | Назначение | Ссылка в GitLab |
+| Репозиторий | Назначение | Репозиторий на GitHub |
 |---|---|---|
-| `lab4-counter` | Python-сервис, тесты, Dockerfile, Docker Compose, Nginx и конфигурация пайплайна | [Ссылка на проект приложения] |
-| `ci-templates` | Общие шаблоны `python.gitlab-ci.yml` и `docker.gitlab-ci.yml` | [Ссылка на проект шаблонов] |
+| `lab4-counter` | Python-сервис, тесты, Dockerfile, Docker Compose, Nginx и конфигурация пайплайна | [Kian1t/lab4-counter](https://github.com/Kian1t/lab4-counter) |
+| `ci-templates` | Общие шаблоны `python.gitlab-ci.yml` и `docker.gitlab-ci.yml` | [Kian1t/ci-templates](https://github.com/Kian1t/ci-templates) |
 
-Оба проекта размещаются в одном пространстве имён GitLab. В `.gitlab-ci.yml` поле `include:project` использует путь `${CI_PROJECT_NAMESPACE}/ci-templates`, а `ref` закрепляет тег `v1.0.0`. Задания приложения наследуют шаблоны через `extends`.
+Для запуска пайплайна оба проекта нужно опубликовать в одном пространстве имён GitLab. В `.gitlab-ci.yml` поле `include:project` использует путь `${CI_PROJECT_NAMESPACE}/ci-templates`, а `ref` закрепляет тег `v1.0.0`. Задания приложения наследуют шаблоны через `extends`.
 
 ## Пайплайн
 
