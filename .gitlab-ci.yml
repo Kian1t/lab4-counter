@@ -1,0 +1,35 @@
+include:
+  - project: "${CI_PROJECT_NAMESPACE}/ci-templates"
+    ref: refs/tags/v1.0.0
+    file:
+      - /python.gitlab-ci.yml
+      - /docker.gitlab-ci.yml
+
+stages:
+  - test
+  - build
+  - check
+
+unit:
+  stage: test
+  extends: .python_unit
+
+integration:
+  stage: test
+  extends: .python_integration
+
+build:
+  stage: build
+  extends: .docker_build
+  needs:
+    - job: unit
+      artifacts: false
+    - job: integration
+      artifacts: false
+
+check:
+  stage: check
+  extends: .docker_check
+  needs:
+    - job: build
+      artifacts: true
